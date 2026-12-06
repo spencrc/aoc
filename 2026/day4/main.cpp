@@ -1,4 +1,4 @@
-#include "common/printordie.h"
+#include "common/utility.h"
 #include <cmath>
 #include <cstdlib>
 #include <fstream>

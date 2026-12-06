@@ -1,10 +1,9 @@
-#ifndef PRINTORDIE_H
-#define PRINTORDIE_H
+#ifndef UTILITY_H
+#define UTILITY_H
 
-#include <cstdlib>
 #include <format>
+#include <fstream>
 #include <print>
-#include <utility>
 
 template <typename... Args>
 [[noreturn]] void printdie(std::format_string<Args...> fmt, Args &&...args) {
@@ -12,4 +11,6 @@ template <typename... Args>
   std::exit(EXIT_FAILURE);
 }
 
-#endif // PRINTORDIE_H
+std::ifstream get_input_fstream(int argc, char *const argv[]);
+
+#endif // UTILITY_H

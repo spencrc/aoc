@@ -1,18 +1,12 @@
-#include "common/printordie.h"
+#include "common/utility.h"
+#include <cstdint>
 #include <cstdlib>
 #include <fstream>
 #include <unordered_map>
 #include <vector>
 
 int main(int argc, char *argv[]) {
-  if (argc != 2)
-    printdie("incorrect number of arguments! should pass input file");
-
-  char *filename = argv[1];
-
-  std::ifstream file(filename);
-  if (!file.is_open())
-    printdie("failed to open input file!");
+  std::ifstream file = get_input_fstream(argc, argv);
 
   std::vector<std::string> lines{};
   std::string input;
